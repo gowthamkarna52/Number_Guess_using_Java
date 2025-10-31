@@ -5,7 +5,7 @@ public class Number_Guessing_Game {
     public static void main(String[] args) {
         Random rand=new Random();
         Scanner sc=new Scanner(System.in);
-
+        try{
         int number=rand.nextInt(100)+1;
         int attempts=0;
         int maxAttempts=7;
@@ -35,7 +35,14 @@ public class Number_Guessing_Game {
         }
         if(attempts==maxAttempts){
             System.out.println("Out of attempts! The number was "+number+".");
-        }   
-        sc.close();
+        }  
+        }
+        catch(Exception e){
+            System.out.println("An unexpected error occurred: " + e.getMessage());
+        } 
+        finally{
+            sc.close();
+            System.out.println("=================== Game over ===================");
+        }
     }
 }
